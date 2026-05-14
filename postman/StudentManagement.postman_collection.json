@@ -1,0 +1,94 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-student-mgmt",
+    "name": "Student Management API",
+    "description": "CRUD + pagination for students (marks nested on single-student fetch; optional on create/update).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Students — List (page 1, limit 10)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students?page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Students — List with search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students?page=1&limit=10&search=qa",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "students"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" },
+            { "key": "search", "value": "qa" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Students — Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Student\",\n  \"email\": \"jane.student@example.com\",\n  \"age\": 21,\n  \"parent_id\": null,\n  \"marks\": [\n    { \"subject\": \"Mathematics\", \"score\": 88.5 },\n    { \"subject\": \"English\", \"score\": 76 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Students — Get by ID (with marks)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Students — Update",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Student Updated\",\n  \"email\": \"jane.student@example.com\",\n  \"age\": 22,\n  \"parent_id\": null,\n  \"marks\": [\n    { \"subject\": \"Mathematics\", \"score\": 90 },\n    { \"subject\": \"Science\", \"score\": 82 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Students — Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    }
+  ]
+}
